@@ -5,6 +5,7 @@
 // Without JavaScript, only the starting image is shown, and the link opens it.
 import type { ImageMetadata } from 'astro';
 import { Picture, getImage } from 'astro:assets';
+import { langFromPath, ui } from '../lib/i18n';
 
 interface Frame {
   src: ImageMetadata;
@@ -31,6 +32,7 @@ const large = await Promise.all(
   frames.map((f) => getImage({ src: f.src, width: Math.min(f.src.width, 1600), format: 'webp' })),
 );
 const labels = frames.map((f) => f.label);
+const text = ui[langFromPath(Astro.url.pathname)];
 ---
 
 <div class="series" data-series data-large={JSON.stringify(large.map((l) => l.src))} data-labels={JSON.stringify(labels)}>
@@ -54,8 +56,8 @@ const labels = frames.map((f) => f.label);
     <input type="range" min="0" max={frames.length - 1} step="1" value={start} aria-label={control} aria-valuetext={labels[start]} />
     <output aria-hidden="true">{labels[start]}</output>
   </div>
-  <dialog class="series-lightbox" aria-label={`${control}: enlarged image`}>
-    <form method="dialog"><button type="submit" class="series-close" aria-label="Close">×</button></form>
+  <dialog class="series-lightbox" aria-label={`${control}: ${text.enlargedImage.toLowerCase()}`}>
+    <form method="dialog"><button type="submit" class="series-close" aria-label={text.close}>×</button></form>
     <img src={large[start].src} alt={frames[start].alt} loading="lazy" decoding="async" />
     <div class="series-control">
       <input type="range" min="0" max={frames.length - 1} step="1" value={start} aria-label={control} aria-valuetext={labels[start]} autofocus />

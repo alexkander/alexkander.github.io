@@ -1,0 +1,67 @@
+---
+// A post, in its own language: the interface around it is in that language too.
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Link from './Link.astro';
+import { profile } from '../data/profile';
+import { formatDate, getPublishedPosts, licenses, postPath } from '../lib/content';
+import { ui, type Lang } from '../lib/i18n';
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { lang, translation } = post.data;
+const text = ui[lang];
+// Link to the other language only if that version is published in this build.
+const translated = translation ? (await getPublishedPosts()).find((p) => p.id === translation) : undefined;
+const versions: Partial<Record<Lang, string>> = { [lang]: postPath(post) };
+if (translated) versions[translated.data.lang] = postPath(translated);
+---
+
+<Base title={post.data.title} description={post.data.description} lang={lang} versions={versions}>
+  <article>
+    <h1>{post.data.title}</h1>
+    <p class="muted">
+      <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, lang)}</time>
+      {post.data.updated && <> · {text.updated} {formatDate(post.data.updated, lang)}</>}
+    </p>
+    {
+      post.data.tags.length > 0 && (
+        <ul class="tags muted" lang={lang === 'en' ? undefined : 'en'}>
+          {post.data.tags.map((tag) => <li>#{tag}</li>)}
+        </ul>
+      )
+    }
+    {
+      translated && (
+        <p lang={translated.data.lang}>
+          <a href={postPath(translated)} hreflang={translated.data.lang}>
+            {text.readTranslation}
+          </a>
+        </p>
+      )
+    }
+    <Content components={{ a: Link }} />
+    <footer class="license muted">
+      <p>
+        © {post.data.date.getUTCFullYear()} {profile.name}. {text.license.before}{' '}
+        <Link href={licenses.text.url} rel="license">{licenses.text.name}</Link> {text.license.textTerms}{' '}
+        <Link href={licenses.code.url} rel="license">{licenses.code.name}</Link>{text.license.photos}{' '}
+        <Link href={licenses.photos.url} rel="license">{licenses.photos.name}</Link>{text.license.other}{' '}
+        <a href={`mailto:${profile.email}`}>{text.license.ask}</a>.
+      </p>
+    </footer>
+  </article>
+</Base>
+
+<style>
+  .license {
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.9rem;
+  }
+</style>

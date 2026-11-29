@@ -1,0 +1,117 @@
+---
+import { Picture } from 'astro:assets';
+// The home page, in each language of the site (src/pages/index.astro and src/pages/es/index.astro).
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import Link from './Link.astro';
+import PostList from './PostList.astro';
+import { profile, profileText } from '../data/profile';
+import { getPublishedPosts } from '../lib/content';
+import { pagePath, ui, type Lang } from '../lib/i18n';
+import photo from '../assets/profile.jpg';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const text = { ...ui[lang], ...profileText[lang] };
+const posts = (await getPublishedPosts(lang)).slice(0, 5);
+---
+
+<Base lang={lang}>
+  <header class="profile">
+    <Picture
+      src={photo}
+      alt={text.photoAlt}
+      formats={['avif', 'webp']}
+      widths={[224, 448, 672]}
+      sizes="14rem"
+      loading="eager"
+      fetchpriority="high"
+      class="avatar"
+    />
+    <div class="info">
+      <h1>{profile.name}</h1>
+      <ul class="meta muted">
+        <li><Icon name="mail" /><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+        <li><Icon name="github" /><Link href={profile.links.github}>GitHub</Link></li>
+        <li><Icon name="linkedin" /><Link href={profile.links.linkedin}>LinkedIn</Link></li>
+      </ul>
+    </div>
+  </header>
+
+  <section>
+    {text.intro.map((paragraph) => <p>{paragraph}</p>)}
+  </section>
+
+  <section>
+    <h2>{text.latestPosts}</h2>
+    <PostList posts={posts} lang={lang} />
+    <a href={pagePath('posts', lang)}>{text.allPosts}</a>
+  </section>
+</Base>
+
+<style>
+  .profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    margin-top: 0.5rem;
+  }
+  .profile > :global(picture) {
+    flex: none;
+  }
+  .info {
+    text-align: center;
+  }
+  .info h1 {
+    margin: 0 0 0.75rem;
+    font-size: 1.75rem;
+  }
+  .avatar {
+    display: block;
+    width: 14rem;
+    height: 14rem;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.35rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.95rem;
+  }
+  .meta li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .meta a {
+    color: inherit;
+  }
+  .meta :global(svg) {
+    width: 1rem;
+    height: 1rem;
+  }
+  @media (min-width: 30rem) {
+    .profile {
+      flex-direction: row;
+    }
+    .info {
+      text-align: left;
+    }
+    .info h1 {
+      font-size: 2rem;
+    }
+    .meta {
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+  }
+</style>

@@ -1,0 +1,20 @@
+---
+// The list of posts, in each language of the site: only the posts written in that language.
+import Base from '../layouts/Base.astro';
+import PostList from './PostList.astro';
+import { getPublishedPosts } from '../lib/content';
+import { ui, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const text = ui[lang];
+const posts = await getPublishedPosts(lang);
+---
+
+<Base title={text.postsTitle} description={text.postsDescription} lang={lang}>
+  <h1>{text.postsTitle}</h1>
+  <PostList posts={posts} lang={lang} />
+</Base>

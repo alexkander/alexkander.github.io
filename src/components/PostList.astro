@@ -1,25 +1,29 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { formatDate } from '../lib/content';
+import { formatDate, postPath } from '../lib/content';
+import { ui, type Lang } from '../lib/i18n';
 
 interface Props {
   posts: CollectionEntry<'posts'>[];
+  /** Language of the page that shows the list. */
+  lang?: Lang;
 }
 
-const { posts } = Astro.props;
+const { posts, lang = 'en' } = Astro.props;
+const text = ui[lang];
 ---
 
 {
   posts.length === 0 ? (
-    <p class="muted">No posts yet.</p>
+    <p class="muted">{text.noPosts}</p>
   ) : (
     <ul class="list">
       {posts.map((post) => (
         <li>
-          <a href={`/posts/${post.id}/`} lang={post.data.lang === 'en' ? undefined : post.data.lang}>{post.data.title}</a>
-          {post.data.draft && <span class="muted"> (draft)</span>}
+          <a href={postPath(post)} lang={post.data.lang === lang ? undefined : post.data.lang}>{post.data.title}</a>
+          {post.data.draft && <span class="muted"> {text.draft}</span>}
           <div class="muted">
-            <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+            <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, lang)}</time>
           </div>
         </li>
       ))}

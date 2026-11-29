@@ -2,12 +2,13 @@
 // A link that opens in a new tab when it leaves this site, and tells screen readers so (docs/content.md → Links).
 import type { HTMLAttributes } from 'astro/types';
 import { leavingLink } from '../lib/links';
+import { langFromPath, ui } from '../lib/i18n';
 
 type Props = Omit<HTMLAttributes<'a'>, 'href' | 'target'> & { href: string };
 
 const { href, rel, 'aria-label': label, ...rest } = Astro.props;
 const leaving = leavingLink(href, Astro.site!);
-const hint = '(opens in a new tab)';
+const hint = ui[langFromPath(Astro.url.pathname)].opensInNewTab;
 ---
 
 <a

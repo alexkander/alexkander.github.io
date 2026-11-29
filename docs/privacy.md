@@ -1,6 +1,6 @@
 # Privacy and compliance
 
-How this site handles personal data, which legal framework it follows, and what must be checked before adding features. The public-facing summary is the `/privacy` page (`src/pages/privacy.astro`); this document is the internal reference and must be kept in sync with it.
+How this site handles personal data, which legal framework it follows, and what must be checked before adding features. The public-facing summary is the `/privacy` page (`src/pages/privacy.astro`), translated into Spanish at `/es/privacidad` (`src/pages/es/privacidad.astro`), where the English version prevails; this document is the internal reference and must be kept in sync with both. Below, `/privacy` stands for both pages.
 
 > This is an engineering guideline, not legal advice. When a feature falls outside what is covered here (accounts, anything commercial or high-risk), get advice from a data protection professional before shipping it.
 
@@ -58,7 +58,7 @@ Before merging any feature that collects, stores, or transmits personal data (or
 5. **Retention**: define how long data is kept and how it is deleted.
 6. **Security**: access control, encryption in transit, secrets kept out of the repo (see [Public repository](public-repository.md)), and backups that respect retention.
 7. **Risk**: if the feature involves large-scale processing, special categories of data, minors, or profiling, a Data Protection Impact Assessment (art. 35) may be required. Stop and get advice.
-8. **Documentation**: update this document, the `/privacy` page, and its "Last updated" date in the same change, and the private [records of processing](#records-of-processing).
+8. **Documentation**: update this document, both privacy pages, and their shared "Last updated" date (`src/lib/privacy.ts`) in the same change, and the private [records of processing](#records-of-processing).
 
 ## Feature-specific requirements
 
@@ -71,7 +71,7 @@ Before merging any feature that collects, stores, or transmits personal data (or
 - Use a cookieless, self-hosted tool that does not store raw IP addresses. Implemented with self-hosted Umami, loaded by `src/components/Analytics.astro` in production builds and only on the canonical host.
 - Lawful basis (GDPR, separate from the ePrivacy exemption above): legitimate interest, which requires documenting it in the `/privacy` page and offering a way to object.
 - Retention: 17 months maximum, plus up to 8 months in backups.
-- Respect `Do Not Track` and Global Privacy Control signals: the tracker is not loaded at all when either is set, or when the visitor opted out on `/privacy` (the `umami.disabled` flag in `localStorage`, which the Umami tracker also checks).
+- Respect `Do Not Track` and Global Privacy Control signals: the tracker is not loaded at all when either is set, or when the visitor opted out on `/privacy` (the `umami.disabled` flag in `localStorage`, set by `src/components/AnalyticsOptOut.astro`, which the Umami tracker also checks).
 - Outbound link clicks record only the destination domain.
 - The location lookup uses MaxMind's GeoLite data. Its EULA requires attribution (shown in the Analytics section of `/privacy`), using each new release promptly, and destroying old copies within 30 days of a new release; the Umami deployment must keep the database updated.
 - Location is stored as country and region only, derived from the IP at the moment of the visit. The city is never stored (enforced on the server).

@@ -26,13 +26,30 @@ Defined in `src/content.config.ts`. Each entry is a Markdown/MDX file whose file
 
 ## Languages
 
-The site is in English. A post may also be written in Spanish:
+The site is in English and Spanish. English is served at the root, and Spanish under `/es/`, with its own slugs:
 
-- Set `lang: es` in its frontmatter (`en` is the default). The post page marks the article with that language, while the date, tags, and license notice stay in English and are marked `lang="en"`.
-- Give each language version its own slug in its own language, and point each one to the other with `translation: <slug>`. The post page links to the other version only when it is published in the same build.
+| English | Spanish |
+|---|---|
+| `/` | `/es/` |
+| `/posts/` | `/es/posts/` |
+| `/what-i-use/` | `/es/lo-que-uso/` |
+| `/about/` | `/es/sobre-mi/` |
+| `/privacy/` | `/es/privacidad/` |
+| `/rss.xml` | `/es/rss.xml` |
+
+- **Pages**: `pages` in `src/lib/i18n.ts` lists the path of each page in each language. The footer links to the same page in the other language, and the `<head>` carries `hreflang` links to both versions. Nothing about the chosen language is stored or detected: the visitor picks it with that link.
+- **Interface texts** (navigation, footer, dates, license notice, image modals) live in `ui` in `src/lib/i18n.ts`, and the profile texts in `profileText` in `src/data/profile.ts`. Add every new text in both languages.
+- **Pages with the same layout** share a component that takes the language (`HomePage`, `PostsPage`, `PostPage`, `AboutPage`). Pages that are mostly prose have one file per language, which must be changed together: `src/pages/what-i-use.astro` and `src/pages/es/lo-que-uso.astro`, and the privacy pages (see [Privacy page](#privacy-page)).
+- **The 404 page** (`src/pages/404.astro`) is a single page for the whole site, built in English. For paths under `/es/`, a script switches its texts, title, header, and footer to Spanish, using only the path. Without JavaScript it shows the message in both languages.
+
+### Posts
+
+- A post is in English by default; set `lang: es` in its frontmatter for one in Spanish. English posts are served at `/posts/<slug>/` and Spanish ones at `/es/posts/<slug>/`. Each list, home page, and RSS feed shows only the posts in its language.
+- A post may have a version in the other language. Give each version its own slug in its own language, and point each one to the other with `translation: <slug>`. The post page links to the other version only when it is published in the same build.
+- Tags stay in English in both languages.
 - Images with text in them (maps, diagrams, app screenshots) get a version per language, each in its own post folder under the same file name. Images with no text (photos, and screenshots whose language does not matter) keep a single copy in one of the folders, and the other version imports it from there.
 
-
+## Reserved paths
 
 These paths are served by demos from other repositories (see [Privacy](privacy.md#demos-under-a-subpath)); no post, page, or file in `public/` may use them:
 
@@ -67,4 +84,4 @@ Any other use, such as a commercial one of a text or a photo, needs the author's
 
 ## Privacy page
 
-`/privacy` (`src/pages/privacy.astro`) is the public summary of [Privacy and compliance](privacy.md). Update both, and the page's "Last updated" date, whenever data processing changes.
+`/privacy` (`src/pages/privacy.astro`) is the public summary of [Privacy and compliance](privacy.md), and `/es/privacidad` (`src/pages/es/privacidad.astro`) its Spanish translation, which says that the English version prevails. Whenever data processing changes, update the document and both pages in the same change, and their shared "Last updated" date in `src/lib/privacy.ts`.

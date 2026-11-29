@@ -6,6 +6,10 @@
 - **React** islands only where interactivity is needed; pages ship zero JS by default.
 - Styling is undecided until the design system is defined (see [Design](design.md)).
 
+## Languages
+
+English at the root and Spanish under `/es/`, with translated slugs, set up by hand in `src/lib/i18n.ts` rather than with Astro's i18n routing. Details in [Content](content.md#languages).
+
 ## Content
 
 Content lives in the repo as Markdown/MDX, managed with Astro content collections (typed frontmatter schemas; details in [Content](content.md)):
@@ -33,4 +37,4 @@ Traffic is measured with self-hosted, cookieless Umami (`src/components/Analytic
 ## Out of scope
 
 - **Anything commercial**: prices, checkout, ads, sponsorships, or booking. The site is a non-commercial personal profile (see [Privacy](privacy.md#non-commercial-site)).
-- **i18n**: the site and its interface are English-only. Single posts may have a Spanish version (see [Content](content.md#languages)), but there is no translated interface or language routing.
+- **More languages**: the site is in English and Spanish only (see [Content](content.md#languages)).

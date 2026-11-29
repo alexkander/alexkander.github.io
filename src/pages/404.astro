@@ -1,8 +1,103 @@
 ---
+// One 404 page serves the whole site, so it is built in English and, for paths under /es/, a script switches it to
+// Spanish: its texts, its title, and the links of the header and footer. Without JavaScript it shows both messages.
+// It only reads the path: nothing is stored or detected (docs/privacy.md).
 import Base from '../layouts/Base.astro';
+import { profile } from '../data/profile';
+import { pagePath, pages, ui, type Page } from '../lib/i18n';
+
+const title = { en: 'Not found', es: 'Página no encontrada' };
+
+// English → Spanish, for the links and texts of the layout.
+const paths = Object.fromEntries((Object.keys(pages) as Page[]).map((page) => [pagePath(page, 'en'), pagePath(page, 'es')]));
+paths['/rss.xml'] = '/es/rss.xml';
+const { en, es } = ui;
+const texts = Object.fromEntries(
+  [
+    [en.skipToContent, es.skipToContent],
+    [en.mainNav, es.mainNav],
+    [en.rssFeed, es.rssFeed],
+    [en.privacy, es.privacy],
+    [en.commitTitle, es.commitTitle],
+    ...(Object.keys(en.nav) as (keyof typeof en.nav)[]).map((key) => [en.nav[key], es.nav[key]]),
+  ].filter(([from, to]) => from !== to),
+);
+const spanish = {
+  paths,
+  texts,
+  hint: [en.opensInNewTab, es.opensInNewTab],
+  title: `${title.es} · ${profile.name}`,
+};
 ---
 
-<Base title="Not found">
-  <h1>Not found</h1>
-  <p>This page does not exist. <a href="/">Go home</a>.</p>
+<Base title={title.en}>
+  <div class="not-found">
+    <h1>
+      404<span class="visually-hidden" data-lang="en">: {title.en}</span><span
+        class="visually-hidden"
+        lang="es"
+        data-lang="es">: {title.es}</span
+      >
+    </h1>
+    <p data-lang="en">This page does not exist. <a href={pagePath('home', 'en')}>Go home</a>.</p>
+    <p lang="es" data-lang="es">Esta página no existe. <a href={pagePath('home', 'es')}>Ir al inicio</a>.</p>
+  </div>
 </Base>
+
+<script is:inline define:vars={{ spanish }}>
+  (() => {
+    const lang = /^\/es(\/|$)/.test(location.pathname) ? 'es' : 'en';
+    for (const el of document.querySelectorAll('[data-lang]')) el.hidden = el.dataset.lang !== lang;
+    if (lang !== 'es') return;
+
+    const root = document.documentElement;
+    root.lang = 'es';
+    document.title = spanish.title;
+    const translate = (value) => {
+      const text = value.trim();
+      if (spanish.texts[text]) return value.replace(text, spanish.texts[text]);
+      return value.replace(spanish.hint[0], spanish.hint[1]);
+    };
+    for (const el of document.querySelectorAll('.skip-link, .site-header, .site-footer')) {
+      for (const a of el.querySelectorAll('a')) {
+        const href = a.getAttribute('href');
+        if (a.hasAttribute('hreflang')) {
+          // The language switch: back to the English home page.
+          a.href = '/';
+          a.lang = a.hreflang = 'en';
+          a.textContent = 'English';
+          continue;
+        }
+        if (spanish.paths[href]) a.setAttribute('href', spanish.paths[href]);
+      }
+      for (const node of el.querySelectorAll('[aria-label], [title]')) {
+        for (const name of ['aria-label', 'title']) {
+          const value = node.getAttribute(name);
+          if (value) node.setAttribute(name, translate(value));
+        }
+      }
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) walker.currentNode.nodeValue = translate(walker.currentNode.nodeValue);
+    }
+  })();
+</script>
+
+<style>
+  .not-found {
+    margin: 3rem 0;
+    text-align: center;
+  }
+
+  .not-found h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(6rem, 35vw, 10rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .not-found p {
+    margin: 0.5rem 0;
+    font-size: 1.125rem;
+  }
+</style>

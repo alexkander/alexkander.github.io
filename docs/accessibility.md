@@ -17,7 +17,7 @@ The site follows WCAG 2.2 AA voluntarily, so it stays accessible and needs no re
 
 ### Structure and semantics
 
-- Every page has `lang="en"`, a descriptive `<title>`, and exactly one `<h1>`. When the design does not show a heading, keep it with the `visually-hidden` class (`src/styles/global.css`) instead of removing it or using `display: none`.
+- Every page has the `lang` of its language (`en`, or `es` under `/es/`), a descriptive `<title>`, and exactly one `<h1>`. When the design does not show a heading, keep it with the `visually-hidden` class (`src/styles/global.css`) instead of removing it or using `display: none`.
 - Headings follow their order (`h1` → `h2` → `h3`) without skipping levels.
 - Use landmarks: `header`, `nav` (with an `aria-label`), `main`, `footer`. The layout (`src/layouts/Base.astro`) provides them.
 - The first focusable element is the "Skip to content" link, which jumps to `<main id="main">`.
@@ -46,7 +46,7 @@ The site follows WCAG 2.2 AA voluntarily, so it stays accessible and needs no re
 
 - Animations respect `prefers-reduced-motion` (handled globally in `src/styles/global.css`). Nothing flashes more than three times per second.
 - The layout works at 320px wide and at 200% zoom, with no horizontal scroll for text.
-- Dynamic status messages use `aria-live` (e.g. the analytics opt-out on `/privacy`).
+- Dynamic status messages use `aria-live` (e.g. the analytics opt-out on the privacy pages).
 
 ### Content
 

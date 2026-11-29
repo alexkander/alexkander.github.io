@@ -7,6 +7,8 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://alexkander.dev',
   integrations: [mdx(), sitemap()],
+  // The CSS is small, so inline it: it saves a request before the first paint.
+  build: { inlineStylesheets: 'always' },
   redirects: {
     '/uses': '/what-i-use/',
   },

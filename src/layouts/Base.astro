@@ -30,7 +30,10 @@ const path = Astro.url.pathname;
 const { title, lang = langFromPath(path), versions = pageVersions(path) } = Astro.props;
 const text = ui[lang];
 const description = Astro.props.description ?? profileText[lang].tagline;
-const pageTitle = title ? `${title} · ${profile.name}` : `${profile.name} (@${profile.handle})`;
+// The name follows the title only when both fit in 60 characters, where search results and social networks cut
+// titles; `og:site_name` carries it anyway.
+const withName = title && `${title} · ${profile.name}`;
+const pageTitle = withName && withName.length <= 60 ? withName : (title ?? `${profile.name} (@${profile.handle})`);
 const pageUrl = new URL(path, Astro.site);
 
 // Open Graph (docs/architecture.md → SEO).
@@ -60,6 +63,7 @@ const alternates = versions && Object.keys(versions).length > 1 ? Object.entries
     <meta name="generator" content={Astro.generator} />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={profile.name} />
     <meta property="og:type" content={article ? 'article' : 'website'} />
     <meta property="og:site_name" content={profile.name} />
     <meta property="og:title" content={pageTitle} />

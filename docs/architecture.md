@@ -4,6 +4,7 @@
 
 - **Astro** with **TypeScript**, built as a fully static site (SSG).
 - **React** islands only where interactivity is needed; pages ship zero JS by default.
+- Stylesheets are inlined into each page (`build.inlineStylesheets` in `astro.config.mjs`): the CSS is small, and inlining it saves a request before the first paint.
 - Styling is undecided until the design system is defined (see [Design](design.md)).
 
 ## Languages

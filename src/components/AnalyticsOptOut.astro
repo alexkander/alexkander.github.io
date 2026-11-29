@@ -1,0 +1,67 @@
+---
+// The button to opt out of analytics on the privacy pages (docs/privacy.md → Analytics).
+// It stores the `umami.disabled` flag, which the Umami tracker and src/components/Analytics.astro check.
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const texts = {
+  en: {
+    optOut: 'Opt out of analytics',
+    optIn: 'Opt back in to analytics',
+    optedOut: 'You have opted out of analytics in this browser.',
+    blocked: 'Your browser blocks storage, so this choice cannot be saved.',
+  },
+  es: {
+    optOut: 'Excluirme de las estadísticas',
+    optIn: 'Volver a incluirme en las estadísticas',
+    optedOut: 'Te has excluido de las estadísticas en este navegador.',
+    blocked: 'Tu navegador bloquea el almacenamiento, así que no se puede guardar esta elección.',
+  },
+};
+const text = texts[Astro.props.lang];
+---
+
+<p class="opt-out">
+  <button
+    type="button"
+    id="analytics-opt-out"
+    data-opt-out={text.optOut}
+    data-opt-in={text.optIn}
+    data-opted-out={text.optedOut}
+    data-blocked={text.blocked}>{text.optOut}</button
+  >
+  <span id="analytics-status" class="muted" aria-live="polite"></span>
+</p>
+
+<script>
+  const button = document.getElementById('analytics-opt-out') as HTMLButtonElement;
+  const status = document.getElementById('analytics-status')!;
+  const text = button.dataset;
+  const key = 'umami.disabled';
+  const read = () => {
+    try {
+      return localStorage.getItem(key) === '1';
+    } catch {
+      return false;
+    }
+  };
+  const render = () => {
+    const optedOut = read();
+    button.textContent = (optedOut ? text.optIn : text.optOut) ?? '';
+    status.textContent = optedOut ? (text.optedOut ?? '') : '';
+  };
+  button.addEventListener('click', () => {
+    try {
+      if (read()) localStorage.removeItem(key);
+      else localStorage.setItem(key, '1');
+    } catch {
+      status.textContent = text.blocked ?? '';
+      return;
+    }
+    render();
+  });
+  render();
+</script>

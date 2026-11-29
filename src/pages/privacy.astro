@@ -1,10 +1,12 @@
 ---
-// Public summary of docs/privacy.md; update both together.
+// Public summary of docs/privacy.md; update both together, and the Spanish version, src/pages/es/privacidad.astro.
 import Base from '../layouts/Base.astro';
 import Link from '../components/Link.astro';
+import AnalyticsOptOut from '../components/AnalyticsOptOut.astro';
 import { profile } from '../data/profile';
+import { formatLongDate, privacyLastUpdated } from '../lib/privacy';
 
-const lastUpdated = 'November 22, 2026';
+const lastUpdated = formatLongDate(privacyLastUpdated, 'en');
 ---
 
 <Base title="Privacy" description="How this site handles your personal data.">
@@ -75,10 +77,7 @@ const lastUpdated = 'November 22, 2026';
       Control signal, or if you opt out here. Opting out stores a single flag in this browser so the choice is
       remembered.
     </p>
-    <p class="opt-out">
-      <button type="button" id="analytics-opt-out">Opt out of analytics</button>
-      <span id="analytics-status" class="muted" aria-live="polite"></span>
-    </p>
+    <AnalyticsOptOut lang="en" />
 
     <h3>When you email me</h3>
     <p>
@@ -126,34 +125,3 @@ const lastUpdated = 'November 22, 2026';
     </p>
   </article>
 </Base>
-
-<script is:inline>
-  (() => {
-    const button = document.getElementById('analytics-opt-out');
-    const status = document.getElementById('analytics-status');
-    const key = 'umami.disabled';
-    const read = () => {
-      try {
-        return localStorage.getItem(key) === '1';
-      } catch {
-        return false;
-      }
-    };
-    const render = () => {
-      const optedOut = read();
-      button.textContent = optedOut ? 'Opt back in to analytics' : 'Opt out of analytics';
-      status.textContent = optedOut ? 'You have opted out of analytics in this browser.' : '';
-    };
-    button.addEventListener('click', () => {
-      try {
-        if (read()) localStorage.removeItem(key);
-        else localStorage.setItem(key, '1');
-      } catch {
-        status.textContent = 'Your browser blocks storage, so this choice cannot be saved.';
-        return;
-      }
-      render();
-    });
-    render();
-  })();
-</script>

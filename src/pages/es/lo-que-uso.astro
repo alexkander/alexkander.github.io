@@ -1,0 +1,45 @@
+---
+// Spanish version of src/pages/what-i-use.astro: keep both in sync.
+import Base from '../../layouts/Base.astro';
+import Link from '../../components/Link.astro';
+import { repositoryUrl } from '../../lib/build';
+---
+
+<Base title="Lo que uso" description="Las herramientas con las que trabajo cada día." lang="es">
+  <article>
+    <h1>Lo que uso</h1>
+    <p>Las herramientas con las que trabajo cada día, y algunas más. La lista cambia a menudo; esta es la actual.</p>
+
+    <h2>Desarrollo</h2>
+    <ul>
+      <li><strong>Agentes de programación:</strong> Claude Code, y de vez en cuando pruebo otros. Casi todo lo que hago últimamente empieza aquí.</li>
+      <li><strong>Editor:</strong> VS Code o Cursor.</li>
+      <li><strong>Terminal:</strong> Alacritty, con tmux y Starship.</li>
+      <li><strong>Sistema:</strong> Linux, con Arch, Hyprland y Omarchy.</li>
+      <li><strong>Lenguajes:</strong> TypeScript casi siempre, Python, con el que estoy empezando, y SQL cuando hace falta.</li>
+      <li><strong>Backend:</strong> Node.js, con NestJS o Express.</li>
+      <li><strong>Frontend y móvil:</strong> React y React Native. Este sitio está hecho con Astro.</li>
+      <li><strong>Datos:</strong> PostgreSQL y MongoDB.</li>
+      <li><strong>Pruebas y observabilidad:</strong> Jest, Sentry y OpenTelemetry, con Grafana y Prometheus.</li>
+    </ul>
+
+    <h2>Infraestructura</h2>
+    <ul>
+      <li>Kubernetes en casa, gestionado con GitOps (Flux). Docker para las cosas pequeñas.</li>
+      <li>Alojo yo mismo todo lo que puedo: mis estadísticas (Umami), mi almacenamiento y este sitio.</li>
+      <li>En el trabajo: AWS, Kubernetes y algo de Terraform. CI con GitHub Actions y GitLab CI.</li>
+    </ul>
+
+    <h2>Este sitio</h2>
+    <p>
+      Hecho con Astro, sin cookies y con las estadísticas en mi propio servidor. Se publica en dos sitios a la vez:
+      GitHub Pages y mi home lab. El <Link href={repositoryUrl}>código está en GitHub</Link>.
+    </p>
+
+    <h2>Antes</h2>
+    <p>
+      Antes de todo esto: años de Angular, Laravel y LoopBack, algo de Ruby on Rails y Symfony, y unos comienzos con Visual
+      Basic, Access y MySQL.
+    </p>
+  </article>
+</Base>

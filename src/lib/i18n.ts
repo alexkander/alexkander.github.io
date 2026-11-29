@@ -17,9 +17,9 @@ export const otherLang = (lang: Lang): Lang => (lang === 'en' ? 'es' : 'en');
 export const pages = {
   home: { en: '/', es: '/es/' },
   posts: { en: '/posts/', es: '/es/posts/' },
-  whatIUse: { en: '/what-i-use/' },
-  about: { en: '/about/' },
-  privacy: { en: '/privacy/' },
+  whatIUse: { en: '/what-i-use/', es: '/es/lo-que-uso/' },
+  about: { en: '/about/', es: '/es/sobre-mi/' },
+  privacy: { en: '/privacy/', es: '/es/privacidad/' },
 } satisfies Record<string, Partial<Record<Lang, string>> & { en: string }>;
 export type Page = keyof typeof pages;
 
@@ -57,6 +57,8 @@ export const ui = {
     allPosts: 'All posts →',
     noPosts: 'No posts yet.',
     draft: '(draft)',
+    aboutTitle: 'About',
+    aboutDescription: (name: string) => `More about ${name}.`,
     postsTitle: 'Posts',
     postsDescription: 'Notes on software development, AI, home labs, and self-hosting.',
     updated: 'updated',
@@ -85,6 +87,8 @@ export const ui = {
     allPosts: 'Todos los posts →',
     noPosts: 'Aún no hay posts.',
     draft: '(borrador)',
+    aboutTitle: 'Sobre mí',
+    aboutDescription: (name: string) => `Más sobre ${name}.`,
     postsTitle: 'Posts',
     postsDescription: 'Notas sobre desarrollo de software, IA, home labs y self-hosting.',
     updated: 'actualizado el',

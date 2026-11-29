@@ -1,0 +1,133 @@
+---
+// Spanish translation of src/pages/privacy.astro; keep both in sync. The English version prevails.
+import Base from '../../layouts/Base.astro';
+import Link from '../../components/Link.astro';
+import AnalyticsOptOut from '../../components/AnalyticsOptOut.astro';
+import { profile } from '../../data/profile';
+import { pagePath } from '../../lib/i18n';
+import { formatLongDate, privacyLastUpdated } from '../../lib/privacy';
+
+const lastUpdated = formatLongDate(privacyLastUpdated, 'es');
+---
+
+<Base title="Privacidad" description="Cómo trata este sitio tus datos personales." lang="es">
+  <article>
+    <h1>Política de privacidad</h1>
+    <p class="muted">Última actualización: {lastUpdated}</p>
+    <p class="muted">
+      Esta es una traducción de la <a href={pagePath('privacy', 'en')} hreflang="en">versión en inglés</a>, que prevalece si
+      hay alguna diferencia entre las dos.
+    </p>
+
+    <p>
+      Este es un sitio web personal y sin fines comerciales. No usa cookies, no guarda nada en tu dispositivo salvo que tú
+      lo pidas y no carga recursos de servicios de terceros. Mide el tráfico con una herramienta de estadísticas respetuosa
+      con la privacidad que alojo yo mismo. Esta página explica los pocos datos que se tratan cuando lo visitas.
+    </p>
+
+    <h2>Quién es el responsable</h2>
+    <p>
+      {profile.name}, con quien puedes contactar en <a href={`mailto:${profile.email}`}>{profile.email}</a>, es el
+      responsable del tratamiento de los datos de este sitio.
+    </p>
+
+    <h2>Qué datos se tratan</h2>
+    <h3>Cuando visitas el sitio</h3>
+    <p>
+      Como en cualquier sitio web, los servidores que entregan estas páginas reciben tu dirección IP, el agente de usuario
+      de tu navegador y la página que pides. Esto ocurre a través de los proveedores de alojamiento:
+    </p>
+    <ul>
+      <li>
+        <strong>alexkander.github.io</strong> está alojado por GitHub, Inc., que puede guardar registros del servidor por
+        motivos de seguridad. Consulta la <Link href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">declaración de privacidad de GitHub</Link>.
+      </li>
+      <li>
+        <strong>alexkander.dev</strong> está alojado por mí y se entrega a través de Cloudflare, Inc. Mis propios registros
+        del servidor se guardan un máximo de 14 días. Consulta la <Link href="https://www.cloudflare.com/privacypolicy/">política de privacidad de Cloudflare</Link>.
+      </li>
+    </ul>
+    <p>
+      Estos datos se usan solo para entregar el sitio y mantenerlo seguro. La base jurídica es mi interés legítimo en
+      mantener un sitio web funcional y seguro (artículo 6.1.f del RGPD).
+    </p>
+
+    <h3>Estadísticas</h3>
+    <p>
+      En alexkander.dev uso <Link href="https://umami.is/">Umami</Link>, una herramienta de estadísticas de código abierto,
+      para entender cómo se usa el sitio: qué páginas se leen, de dónde vienen las visitas (el sitio de procedencia) y
+      cuándo y desde qué región se visita. Funciona en mi propio servidor, en stats.alexkander.dev; los datos no se
+      comparten con nadie, no se usan para publicidad y no se combinan con otras fuentes. La réplica alexkander.github.io
+      no se mide.
+    </p>
+    <p>En cada visita registra:</p>
+    <ul>
+      <li>las páginas que ves, el sitio de procedencia y los enlaces que sigues a otros sitios (solo su dominio);</li>
+      <li>tu país y tu región, obtenidos a partir de tu dirección IP;</li>
+      <li>tu navegador, el tipo de dispositivo y el tamaño de la pantalla.</li>
+    </ul>
+    <p>
+      Tu dirección IP se usa solo en el momento de la visita, para obtener tu ubicación aproximada y un identificador de
+      visita que cambia cada día y es distinto en cada sitio. Tu dirección IP nunca se guarda. No se usan cookies ni se
+      escribe nada en tu dispositivo, y el identificador no se usa para averiguar quién eres. Los parámetros de la
+      dirección de una página no se registran. La búsqueda de la ubicación usa datos GeoLite creados por MaxMind,
+      disponibles en <Link href="https://www.maxmind.com">https://www.maxmind.com</Link>.
+    </p>
+    <p>
+      La base jurídica es mi interés legítimo en saber cómo se usa el sitio para mejorarlo (artículo 6.1.f del RGPD). Los
+      datos se guardan un máximo de 17 meses y después se borran automáticamente; los datos borrados pueden seguir en las
+      copias de seguridad hasta 8 meses más.
+    </p>
+    <p>
+      Puedes oponerte en cualquier momento: las estadísticas no se cargan si tu navegador envía una señal Do Not Track o
+      Global Privacy Control, o si te excluyes aquí. Al excluirte se guarda un único indicador en este navegador para
+      recordar tu elección.
+    </p>
+    <AnalyticsOptOut lang="es" />
+
+    <h3>Cuando me escribes</h3>
+    <p>
+      Si me escribes, recibo tu dirección de correo, tu nombre si lo incluyes y tu mensaje. Los uso solo para responderte,
+      a petición tuya (artículo 6.1.b y f del RGPD), y los guardo solo el tiempo que requiera la conversación.
+    </p>
+
+    <h3>Herramientas y demos</h3>
+    <p>
+      Algunas herramientas y demos gratuitas que acompañan a los posts se publican bajo este dominio, en
+      alexkander.dev/&lt;nombre&gt;/ (por ejemplo, <Link href="/eclipse-weather/">eclipse-weather</Link>). Cada una tiene
+      su propio aviso de privacidad, enlazado desde la herramienta, que describe los datos que trata, los servicios a los
+      que se conecta y lo que guarda en tu navegador. Comparten el almacenamiento del navegador de este sitio: excluirte de
+      las estadísticas aquí también se aplica a ellas, y borrar los datos de este sitio en tu navegador también borra los
+      suyos.
+    </p>
+
+    <h2>Cookies y estadísticas</h2>
+    <p>
+      Este sitio no usa cookies. Solo guarda algo en tu dispositivo cuando tú lo pides: el indicador de exclusión de las
+      estadísticas de más arriba. Las herramientas y demos descritas antes pueden guardar sus propios datos, como explican
+      sus avisos de privacidad. El script de estadísticas envía la información indicada antes, pero nunca usa cookies ni el
+      almacenamiento del dispositivo, y se limita a medir la audiencia de este sitio. El sitio no usa ninguna otra
+      herramienta de seguimiento. Si eso cambia, esta página se actualizará antes.
+    </p>
+
+    <h2>Transferencias internacionales</h2>
+    <p>
+      GitHub y Cloudflare tienen su sede en Estados Unidos. Las transferencias de tus datos a ellos se basan en el Marco de
+      Privacidad de Datos UE-EE. UU., en el que ambas empresas están certificadas.
+    </p>
+
+    <h2>Tus derechos</h2>
+    <p>
+      Puedes pedir acceder a tus datos personales, rectificarlos o suprimirlos, limitar su tratamiento u oponerte a él y,
+      cuando proceda, recibirlos en un formato portable. Escribe a <a href={`mailto:${profile.email}`}>{profile.email}</a>
+      y te responderé en el plazo de un mes. También tienes derecho a presentar una reclamación ante una autoridad de
+      control de protección de datos, en particular la del país donde vives o trabajas.
+    </p>
+
+    <h2>Cambios</h2>
+    <p>
+      Esta política se actualiza cada vez que el sitio empieza a tratar datos de una forma nueva. La fecha de arriba indica
+      la versión más reciente.
+    </p>
+  </article>
+</Base>

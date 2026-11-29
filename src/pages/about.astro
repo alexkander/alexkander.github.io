@@ -1,23 +1,5 @@
 ---
-import Base from '../layouts/Base.astro';
-import Link from '../components/Link.astro';
-import { profile, profileText } from '../data/profile';
-
-const text = profileText.en;
+import AboutPage from '../components/AboutPage.astro';
 ---
 
-<Base title="About" description={`More about ${profile.name}.`}>
-  <article>
-    <h1>About</h1>
-
-    <h2>{text.about.title}</h2>
-    <p>
-      {text.about.text}{' '}
-      <Link href={profile.employer.url}>{profile.employer.name}</Link>{' '}
-      {text.about.textEnd}
-    </p>
-
-    <h2>{text.offWork.title}</h2>
-    <p>{text.offWork.text}</p>
-  </article>
-</Base>
+<AboutPage lang="en" />

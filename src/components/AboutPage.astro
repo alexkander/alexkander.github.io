@@ -1,0 +1,31 @@
+---
+// The about page, in each language of the site (src/pages/about.astro and src/pages/es/sobre-mi.astro).
+import Base from '../layouts/Base.astro';
+import Link from './Link.astro';
+import { profile, profileText } from '../data/profile';
+import { ui, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const text = profileText[lang];
+const title = ui[lang].aboutTitle;
+---
+
+<Base title={title} description={ui[lang].aboutDescription(profile.name)} lang={lang}>
+  <article>
+    <h1>{title}</h1>
+
+    <h2>{text.about.title}</h2>
+    <p>
+      {text.about.text}{' '}
+      <Link href={profile.employer.url}>{profile.employer.name}</Link>{' '}
+      {text.about.textEnd}
+    </p>
+
+    <h2>{text.offWork.title}</h2>
+    <p>{text.offWork.text}</p>
+  </article>
+</Base>

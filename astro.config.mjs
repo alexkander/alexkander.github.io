@@ -7,4 +7,7 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://alexkander.dev',
   integrations: [mdx(), sitemap()],
+  redirects: {
+    '/uses': '/what-i-use/',
+  },
 });

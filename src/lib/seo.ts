@@ -8,8 +8,8 @@ import { profile } from '../data/profile';
  */
 export function shareImage(src: ImageMetadata, crop: boolean, position = 'center') {
   return crop
-    ? getImage({ src, width: 1200, height: 630, fit: 'cover', position, format: 'jpg' })
-    : getImage({ src, width: 600, height: 600, format: 'jpg' });
+    ? getImage({ src, width: 1200, height: 630, fit: 'cover', position, format: 'jpg', quality: 90 })
+    : getImage({ src, width: 600, height: 600, format: 'jpg', quality: 90 });
 }
 
 /** The author, as schema.org data for the JSON-LD of the pages (docs/architecture.md → SEO). */

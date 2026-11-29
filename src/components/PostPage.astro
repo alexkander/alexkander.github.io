@@ -6,6 +6,7 @@ import Link from './Link.astro';
 import { profile } from '../data/profile';
 import { formatDate, getPublishedPosts, licenses, postPath } from '../lib/content';
 import { ui, type Lang } from '../lib/i18n';
+import { jsonLd, person, shareImage } from '../lib/seo';
 
 interface Props {
   post: CollectionEntry<'posts'>;
@@ -19,9 +20,27 @@ const text = ui[lang];
 const translated = translation ? (await getPublishedPosts()).find((p) => p.id === translation) : undefined;
 const versions: Partial<Record<Lang, string>> = { [lang]: postPath(post) };
 if (translated) versions[translated.data.lang] = postPath(translated);
+
+const { title, description, date, updated, tags, image, imageAlt, imagePosition } = post.data;
+const pageImage = image ? { src: image, alt: imageAlt ?? title, position: imagePosition } : undefined;
+const article = { published: date, modified: updated, tags };
+const ogImage = image ? await shareImage(image, true, imagePosition) : undefined;
+const structuredData = jsonLd({
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  datePublished: date.toISOString(),
+  ...(updated && { dateModified: updated.toISOString() }),
+  inLanguage: lang,
+  url: new URL(postPath(post), Astro.site).href,
+  ...(tags.length > 0 && { keywords: tags.join(', ') }),
+  ...(ogImage && { image: new URL(ogImage.src, Astro.site).href }),
+  author: person(Astro.site!),
+});
 ---
 
-<Base title={post.data.title} description={post.data.description} lang={lang} versions={versions}>
+<Base title={title} description={description} lang={lang} versions={versions} image={pageImage} article={article}>
+  <script type="application/ld+json" slot="head" set:html={structuredData} />
   <article>
     <h1>{post.data.title}</h1>
     <p class="muted">

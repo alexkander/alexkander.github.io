@@ -18,7 +18,7 @@ Defined in `src/content.config.ts`. Each entry is a Markdown/MDX file whose file
 | `projects` | `src/content/projects/` | None (see below) |
 | `products` | `src/content/products/` | `/products/<slug>/` |
 
-- **Posts** require `title`, `description`, and `date`; optional `updated`, `tags`, `draft`, `lang`, and `translation` (see [Languages](#languages)). Drafts render in `pnpm dev` only, and are excluded from the build and RSS.
+- **Posts** require `title`, `description`, and `date`; optional `updated`, `tags`, `draft`, `lang`, and `translation` (see [Languages](#languages)), and `image`, `imageAlt`, and `imagePosition` for the image shown when the post is shared, cropped to 1200×630 keeping its `center`, `top`, or `bottom` (see [Architecture](architecture.md#seo)). Without an image, the profile photo is shared. Drafts render in `pnpm dev` only, and are excluded from the build and RSS.
 - **Projects and products** share one schema: `title`, `description`, `start` (year), optional `end` (omit for ongoing work), `role`, `client`, `stack`, `platforms`, `url`, `repo`, `status` (`active` | `archived`), and `featured`. Archived entries are listed under "Archive".
 - **Projects have no pages**: they were removed from the site until further notice. The collection is kept so they can come back.
 - Projects and products only describe the work and link to its own website (`url`) and source (`repo`): no prices, buy buttons, or sign-up forms (see [Privacy](privacy.md#non-commercial-site)).

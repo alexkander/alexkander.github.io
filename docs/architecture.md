@@ -24,6 +24,15 @@ Profile data lives in `src/data/profile.ts` instead of a collection.
 
 Publishing a post means adding an `.mdx` file to its collection and pushing. A git-based CMS (Keystatic or Decap) may be added later without changing the storage model.
 
+## SEO
+
+`src/layouts/Base.astro` sets the SEO and sharing tags of every page:
+
+- Title, description, canonical URL (always on `alexkander.dev`, so the mirror does not compete with it), and `hreflang` links between languages.
+- Open Graph and Twitter card tags. The shared image is the post's `image`, cropped to 1200×630 (see [Content](content.md#collections)), or the profile photo on any other page. It is a JPEG, generated at build time by `shareImage` in `src/lib/seo.ts`: social networks fetch it from their own servers.
+- JSON-LD from `src/lib/seo.ts`: `Person` on the home pages and `BlogPosting` on posts.
+- `public/robots.txt` allows everything and points to the sitemap.
+
 ## Analytics
 
 Traffic is measured with self-hosted, cookieless Umami (`src/components/Analytics.astro`), only in production builds and only on `alexkander.dev`. Requirements are in [Privacy](privacy.md#analytics).
@@ -32,7 +41,6 @@ Traffic is measured with self-hosted, cookieless Umami (`src/components/Analytic
 
 - RSS feed, sitemap, tags.
 - Syntax highlighting (Shiki).
-- Open Graph images for posts.
 
 ## Out of scope
 

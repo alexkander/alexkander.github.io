@@ -4,7 +4,8 @@ import { z } from 'astro/zod';
 
 const posts = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/posts' }),
-  schema: z.object({
+  schema: ({ image }) =>
+    z.object({
     title: z.string(),
     description: z.string(),
     date: z.coerce.date(),
@@ -12,10 +13,15 @@ const posts = defineCollection({
     tags: z.array(z.string()).default([]),
     // Drafts are rendered in dev but excluded from production builds.
     draft: z.boolean().default(false),
-    // Language of the post. The site itself is in English (docs/content.md → Languages).
+    // Language of the post (docs/content.md → Languages).
     lang: z.enum(['en', 'es']).default('en'),
     // Slug of the same post in the other language, if there is one.
     translation: z.string().optional(),
+    // Image shown when the post is shared (Open Graph), cropped to 1200×630, and its description.
+    image: image().optional(),
+    imageAlt: z.string().optional(),
+    // Part of the image the 1200×630 crop keeps.
+    imagePosition: z.enum(['center', 'top', 'bottom']).default('center'),
   }),
 });
 

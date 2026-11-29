@@ -92,6 +92,8 @@ const alternates = versions && Object.keys(versions).length > 1 ? Object.entries
     <slot name="head" />
   </head>
   <body>
+    {/* The email address is public on purpose: keep Cloudflare from obfuscating it, which adds a blocking script. */}
+    <Fragment set:html="<!--email_off-->" />
     <a class="skip-link" href="#main">{text.skipToContent}</a>
     <header class="site-header">
       <nav aria-label={text.mainNav}>
@@ -132,6 +134,7 @@ const alternates = versions && Object.keys(versions).length > 1 ? Object.entries
         )
       }
     </footer>
+    <Fragment set:html="<!--/email_off-->" />
   </body>
 </html>
 

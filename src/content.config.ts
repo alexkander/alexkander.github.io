@@ -12,6 +12,10 @@ const posts = defineCollection({
     tags: z.array(z.string()).default([]),
     // Drafts are rendered in dev but excluded from production builds.
     draft: z.boolean().default(false),
+    // Language of the post. The site itself is in English (docs/content.md → Languages).
+    lang: z.enum(['en', 'es']).default('en'),
+    // Slug of the same post in the other language, if there is one.
+    translation: z.string().optional(),
   }),
 });
 

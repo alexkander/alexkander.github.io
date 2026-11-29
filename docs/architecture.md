@@ -33,4 +33,4 @@ Traffic is measured with self-hosted, cookieless Umami (`src/components/Analytic
 ## Out of scope
 
 - **Anything commercial**: prices, checkout, ads, sponsorships, or booking. The site is a non-commercial personal profile (see [Privacy](privacy.md#non-commercial-site)).
-- **i18n**: the site is English-only.
+- **i18n**: the site and its interface are English-only. Single posts may have a Spanish version (see [Content](content.md#languages)), but there is no translated interface or language routing.

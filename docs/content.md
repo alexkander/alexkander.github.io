@@ -18,13 +18,21 @@ Defined in `src/content.config.ts`. Each entry is a Markdown/MDX file whose file
 | `projects` | `src/content/projects/` | None (see below) |
 | `products` | `src/content/products/` | `/products/<slug>/` |
 
-- **Posts** require `title`, `description`, and `date`; optional `updated`, `tags`, and `draft`. Drafts render in `pnpm dev` only, and are excluded from the build and RSS.
+- **Posts** require `title`, `description`, and `date`; optional `updated`, `tags`, `draft`, `lang`, and `translation` (see [Languages](#languages)). Drafts render in `pnpm dev` only, and are excluded from the build and RSS.
 - **Projects and products** share one schema: `title`, `description`, `start` (year), optional `end` (omit for ongoing work), `role`, `client`, `stack`, `platforms`, `url`, `repo`, `status` (`active` | `archived`), and `featured`. Archived entries are listed under "Archive".
 - **Projects have no pages**: they were removed from the site until further notice. The collection is kept so they can come back.
 - Projects and products only describe the work and link to its own website (`url`) and source (`repo`): no prices, buy buttons, or sign-up forms (see [Privacy](privacy.md#non-commercial-site)).
 - The Products nav link is commented out in `src/layouts/Base.astro` until the first product exists.
 
-## Reserved paths
+## Languages
+
+The site is in English. A post may also be written in Spanish:
+
+- Set `lang: es` in its frontmatter (`en` is the default). The post page marks the article with that language, while the date, tags, and license notice stay in English and are marked `lang="en"`.
+- Give each language version its own slug in its own language, and point each one to the other with `translation: <slug>`. The post page links to the other version only when it is published in the same build.
+- Images with text in them (maps, diagrams, app screenshots) get a version per language, each in its own post folder under the same file name. Images with no text (photos, and screenshots whose language does not matter) keep a single copy in one of the folders, and the other version imports it from there.
+
+
 
 These paths are served by demos from other repositories (see [Privacy](privacy.md#demos-under-a-subpath)); no post, page, or file in `public/` may use them:
 

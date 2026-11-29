@@ -1,0 +1,204 @@
+---
+title: '1 min 43 s: where to photograph an eclipse'
+description: How I chose where to see my first total eclipse, with cloud forecasts and a script built with Claude the night before.
+date: 2026-11-26
+tags: [eclipse, photography, weather, ai]
+draft: true
+translation: donde-fotografiar-un-eclipse
+---
+
+import Link from '../../../components/Link.astro';
+import ZoomImage from '../../../components/ZoomImage.astro';
+import ImageSeries from '../../../components/ImageSeries.astro';
+import eclipse1998Path from './eclipse-1998-path.svg?url';
+import eclipse2026Path from './eclipse-2026-path.svg?url';
+import sightlineLayers from './sightline-cloud-layers.svg?url';
+import claudeNextEclipse from './claude-next-eclipse.png';
+import claudePhd from './claude-weather-phd.png';
+// Images with no text are shared with the Spanish version of this post.
+import planErmita from '../donde-fotografiar-un-eclipse/plan-ermita-virgen-del-rosario.jpg';
+import planMirador from '../donde-fotografiar-un-eclipse/plan-mirador-banon.jpg';
+import planLechago from '../donde-fotografiar-un-eclipse/plan-embalse-lechago.jpg';
+import arGormaz from '../donde-fotografiar-un-eclipse/ar-castillo-gormaz.jpg';
+import arLaRaya from '../donde-fotografiar-un-eclipse/ar-castillo-la-raya.jpg';
+import arMirador from '../donde-fotografiar-un-eclipse/ar-mirador-banon.jpg';
+import arLechago from '../donde-fotografiar-un-eclipse/ar-embalse-lechago.jpg';
+import ensayoEquipo from '../donde-fotografiar-un-eclipse/ensayo-banon-equipo.jpg';
+import ensayoNubes from '../donde-fotografiar-un-eclipse/ensayo-banon-nubes.jpg';
+import theShot from '../donde-fotografiar-un-eclipse/la-foto.jpg';
+import map11h17 from './cloud-map-aug-11-17h.webp';
+import map11h18 from './cloud-map-aug-11-18h.webp';
+import map11h19 from './cloud-map-aug-11-19h.webp';
+import map11h20 from './cloud-map-aug-11-20h.webp';
+import map11h21 from './cloud-map-aug-11-21h.webp';
+import map12h17 from './cloud-map-aug-12-17h.webp';
+import map12h18 from './cloud-map-aug-12-18h.webp';
+import map12h19 from './cloud-map-aug-12-19h.webp';
+import map12h20 from './cloud-map-aug-12-20h.webp';
+import map12h21 from './cloud-map-aug-12-21h.webp';
+
+When I was very young, I saw the [solar eclipse of February 26, 1998](https://en.wikipedia.org/wiki/Solar_eclipse_of_February_26,_1998). I only saw it from the zone of partiality, but I was amazed, and I promised myself I would do whatever it took to stand, at least once, in the totality of one. As an adult, every now and then I checked the eclipse calendar and the paths, looking for one I could travel to, but I never got further than looking at the map.
+
+In January 2026 I found out about the [triad of eclipses](https://eclipses.ign.es/) crossing Spain in 2026, 2027 and 2028. I was close to one again, so I got to work and started planning the trip to the first one, on August 12: the hotel, the photography, the gear, getting around, and the eclipse itself.
+
+<figure class="maps">
+  <figure>
+    <ZoomImage src={eclipse1998Path} width={1200} height={705} alt="Map of the path of totality of the eclipse of February 26, 1998, about 150 km wide: it crosses Panama, northern Colombia and the coast of Venezuela between 17:45 and 18:15 UTC. The rest of Venezuela is outside it." />
+    <figcaption>February 26, 1998</figcaption>
+  </figure>
+  <figure>
+    <ZoomImage src={eclipse2026Path} width={1200} height={705} alt="Map, at the same scale, of the path of totality of the eclipse of August 12, 2026, about 300 km wide: it enters through the Cantabrian coast at 18:28 UTC, crosses the north and east of the peninsula diagonally and ends in the Mediterranean, past the Balearic Islands, at 18:32 UTC, at sunset." />
+    <figcaption>August 12, 2026</figcaption>
+  </figure>
+  <figcaption>
+    The paths of totality of both eclipses, at the same scale. Maps: my own, with data from Fred Espenak
+    (<Link href="https://eclipse.gsfc.nasa.gov/solar.html">NASA/GSFC</Link>) and
+    <Link href="https://www.naturalearthdata.com/">Natural Earth</Link>.
+  </figcaption>
+</figure>
+
+The plan was simple: on August 10, drive to the path of totality and scout the farthest spots; on the 11th, the ones closest to the hotel and, at 8:30 p.m., the time of the eclipse, rehearse the framing; on the 12th, rest and get to the chosen spot early.
+
+<figure class="shots">
+  <figure>
+    <ZoomImage src={planErmita} sizes="(min-width: 64rem) 14rem, (min-width: 42rem) 10rem, 25vw" alt="Sun Surveyor screenshot over Street View next to a brick hermitage by a road, with the Sun's path going down towards the horizon on August 12, 2026." />
+    <figcaption>Hermitage of the Virgen del Rosario, Calamocha</figcaption>
+  </figure>
+  <figure>
+    <ZoomImage src={planMirador} sizes="(min-width: 64rem) 14rem, (min-width: 42rem) 10rem, 25vw" alt="Sun Surveyor screenshot over Street View from a viewpoint with a wooden fence above a valley of fields, with the Sun's path and its position at the time of the eclipse." />
+    <figcaption>Bañón Viewpoint</figcaption>
+  </figure>
+  <figure>
+    <ZoomImage src={planLechago} sizes="(min-width: 64rem) 14rem, (min-width: 42rem) 10rem, 25vw" alt="Sun Surveyor screenshot over a 360° photo of the Lechago Reservoir, with the Sun about to set over the water at the time of the eclipse." />
+    <figcaption>Lechago Reservoir</figcaption>
+  </figure>
+  <figcaption>
+    Before the trip: where the Sun would be on August 12 at the time of the eclipse from some of the candidate spots. Screenshots of
+    <Link href="https://www.sunsurveyor.com/">Sun Surveyor</Link> over Google Street View imagery (© Google; the reservoir one, © agustin montolio).
+  </figcaption>
+</figure>
+
+On the first day, on the way to Gormaz, the GPS took us past La Raya Castle, one of the least promising spots on the list, and we stopped to check the framing. Everything else went to plan: hours of driving between churches, castles and sunflower fields, a scare from a rain warning, another scare caused by the car's headlights, and a chat with German photographers about weather apps. On the 11th at 6 p.m. we were at the chosen spot: the Bañón Viewpoint.
+
+<figure class="shots">
+  <figure>
+    <ZoomImage src={arLaRaya} sizes="(min-width: 64rem) 14rem, (min-width: 42rem) 10rem, 25vw" alt="PhotoPills augmented reality screenshot facing La Raya Castle, a small tower on a hill, with the Sun's path at 20:30 on August 12." />
+    <figcaption>La Raya Castle</figcaption>
+  </figure>
+  <figure>
+    <ZoomImage src={arGormaz} sizes="(min-width: 64rem) 14rem, (min-width: 42rem) 10rem, 25vw" alt="PhotoPills augmented reality screenshot facing Gormaz Castle, with the Sun's position at 20:30 on August 12 right above the wall." />
+    <figcaption>Gormaz Castle</figcaption>
+  </figure>
+  <figure>
+    <ZoomImage src={arLechago} sizes="(min-width: 64rem) 14rem, (min-width: 42rem) 10rem, 25vw" alt="PhotoPills augmented reality screenshot at the Lechago Reservoir at sunset, with clouds next to the Sun's position at 20:30 on August 12." />
+    <figcaption>Lechago Reservoir</figcaption>
+  </figure>
+  <figure>
+    <ZoomImage src={arMirador} sizes="(min-width: 64rem) 14rem, (min-width: 42rem) 10rem, 25vw" alt="PhotoPills augmented reality screenshot from the Bañón Viewpoint, with the fence in the foreground, the fields behind it and the Sun's position at 20:30 on August 12." />
+    <figcaption>Bañón Viewpoint</figcaption>
+  </figure>
+  <figcaption>
+    The position of the Sun at 20:30 on August 12 from each spot we scouted, with the augmented reality of
+    <Link href="https://www.photopills.com/">PhotoPills</Link>.
+  </figcaption>
+</figure>
+
+After so much planning, the fear of failing is always there, so you check everything you can: batteries, PhotoPills, the weather, PhotoPills again, the gas, the tires, Sun Surveyor (and PhotoPills), the lenses, the tripod. As expected, Murphy showed up: the only thing you can't control is what will go wrong. Around 8:30 p.m., the time of the rehearsal, clouds covered the Sun for 15 minutes, just long enough to ruin it.
+
+<figure class="shots">
+  <figure>
+    <ZoomImage src={ensayoEquipo} sizes="(min-width: 64rem) 14rem, (min-width: 42rem) 10rem, 25vw" alt="Camera with a telephoto lens on a tripod next to the wooden fence of the Bañón Viewpoint, facing the harvested fields, with the Sun low and clear above the horizon." />
+    <figcaption>20:21</figcaption>
+  </figure>
+  <figure>
+    <ZoomImage src={ensayoNubes} sizes="(min-width: 64rem) 14rem, (min-width: 42rem) 10rem, 25vw" alt="Sunset over the harvested fields from the Bañón Viewpoint, with the Sun hidden behind a band of clouds near the horizon and its rays peeking out above it." />
+    <figcaption>20:49</figcaption>
+  </figure>
+  <figcaption>
+    The rehearsal at the Bañón Viewpoint, on August 11: the gear ready at 20:21 and, at 20:49, the Sun hidden by clouds.
+    Photos: Alexander Rondón, <Link href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</Link>.
+  </figcaption>
+</figure>
+
+Obviously, 15 minutes of clouds the day before doesn't mean the same will happen on eclipse day. But when you've spent months planning to see, for the first time, something that lasts 1 min 43 s, that few people see in their lifetime and that you've been waiting for since you were a kid, failing the rehearsal is no fun at all. So I did the only thing I could do:
+
+<figure class="shots">
+  <figure>
+    <ZoomImage src={claudePhd} sizes="(min-width: 64rem) 14rem, (min-width: 42rem) 10rem, 25vw" alt="Screenshot of the Claude app with a request about to be sent: “I need to get a PhD in weather forecasting in Spain, and I only have 4 hours. Explain your answer in 3 simple steps.”" />
+  </figure>
+  <figure>
+    <ZoomImage src={claudeNextEclipse} sizes="(min-width: 64rem) 14rem, (min-width: 42rem) 10rem, 25vw" alt="Screenshot of the Claude app with a question about to be sent: “Where's the next eclipse and how long will it last?”" />
+  </figure>
+</figure>
+
+Of course, I didn't get a PhD in one night, but I did ask myself a few questions: “First, calm down” (slaps self). “Second, think: clouds. Who forecasts them? Is there a way to know where clouds are most likely? The Germans' weather app, [meteoblue](https://www.meteoblue.com/): where does it get its data? Does it have an API I can use?”
+
+After these and a few less desperate questions, I found out that yes: a service called [Open-Meteo](https://open-meteo.com/) offers weather forecasts through a free API. Its data comes from several weather simulation models, more reliable the closer the moment, and it even splits cloud cover into low (up to 3 km), mid (3 to 8 km) and high (above 8 km) clouds.
+
+With the Sun almost on the horizon, the clouds that could hide it weren't above us, but tens of kilometers away in its direction. So, with [Claude](https://claude.ai/), we wrote a script that, from each candidate spot, sampled the cloud cover every 5 km towards the Sun, up to 100 km. From the distance and the curvature of the Earth, it worked out how high the line of sight passed at each sample, and so which cloud layer counted. The average gave a figure to compare the spots with each other.
+
+<figure>
+  <ZoomImage src={sightlineLayers} width={1200} height={620} alt="Diagram of the line of sight from the observer to the Sun, 5.5 degrees high, over a curved Earth. The line crosses the low cloud layer, from 0 to 3 km, up to about 30 km away; the mid cloud layer, from 3 to 8 km, up to about 78 km; and then the high cloud layer. It marks a dot every 5 km, the distance d along the ground, the height h of the line at one of them and the radius R of the Earth." />
+  <figcaption>The line of sight to the Sun, 5.5° above the horizon, crosses the low clouds in the first 30 km and the mid clouds between 30 and 78 km. Height exaggerated ×4.</figcaption>
+</figure>
+
+How could we tell whether it worked? We cross-checked the data with meteoblue and, above all, with the failed rehearsal. At the Bañón Viewpoint, low clouds were at zero, but the mid layer crossing the line of sight was above 50%: exactly what had hidden the Sun. For eclipse day, the same calculation gave 30% at Bañón and 10% at La Raya Castle. That morning we made the call: La Raya Castle, the first stop of the trip. A few prompts later, we had a map with the mid clouds right above each town, hour by hour, with the lines of sight to the Sun drawn on top.
+
+<figure class="maps">
+  <figure>
+    <ImageSeries sizes="(min-width: 64rem) 30rem, (min-width: 40rem) 50vw, 100vw" control="Time on August 11" start={3} frames={[
+      { src: map11h17, label: '17:00', alt: 'Map of mid clouds on August 11, with the towns of Soria, Guadalajara, Teruel and part of Zaragoza colored by the mid clouds above them, and the lines of sight to the Sun from the Bañón Viewpoint and La Raya Castle, at 17:00.' },
+      { src: map11h18, label: '18:00', alt: 'Map of mid clouds on August 11, with the towns of Soria, Guadalajara, Teruel and part of Zaragoza colored by the mid clouds above them, and the lines of sight to the Sun from the Bañón Viewpoint and La Raya Castle, at 18:00.' },
+      { src: map11h19, label: '19:00', alt: 'Map of mid clouds on August 11, with the towns of Soria, Guadalajara, Teruel and part of Zaragoza colored by the mid clouds above them, and the lines of sight to the Sun from the Bañón Viewpoint and La Raya Castle, at 19:00.' },
+      { src: map11h20, label: '20:00', alt: 'Map of mid clouds on August 11, with the towns of Soria, Guadalajara, Teruel and part of Zaragoza colored by the mid clouds above them, and the lines of sight to the Sun from the Bañón Viewpoint and La Raya Castle, at 20:00.' },
+      { src: map11h21, label: '21:00', alt: 'Map of mid clouds on August 11, with the towns of Soria, Guadalajara, Teruel and part of Zaragoza colored by the mid clouds above them, and the lines of sight to the Sun from the Bañón Viewpoint and La Raya Castle, at 21:00.' },
+    ]} />
+    <figcaption>August 11, the rehearsal</figcaption>
+  </figure>
+  <figure>
+    <ImageSeries sizes="(min-width: 64rem) 30rem, (min-width: 40rem) 50vw, 100vw" control="Time on August 12" start={3} frames={[
+      { src: map12h17, label: '17:00', alt: 'The same map of mid clouds on August 12, eclipse day, at 17:00.' },
+      { src: map12h18, label: '18:00', alt: 'The same map of mid clouds on August 12, eclipse day, at 18:00.' },
+      { src: map12h19, label: '19:00', alt: 'The same map of mid clouds on August 12, eclipse day, at 19:00.' },
+      { src: map12h20, label: '20:00', alt: 'The same map of mid clouds on August 12, eclipse day, at 20:00.' },
+      { src: map12h21, label: '21:00', alt: 'The same map of mid clouds on August 12, eclipse day, at 21:00.' },
+    ]} />
+    <figcaption>August 12, the eclipse</figcaption>
+  </figure>
+  <figcaption>
+    Direct cloud cover: the mid clouds right above each town, from 17:00 to 21:00 Spanish time, hour by hour (use the slider
+    to change the hour), on the map the script generated. The darker the dot, the more clouds. It is not the visibility towards the Sun. Data: <Link href="https://open-meteo.com/">Open-Meteo</Link>
+    (<Link href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</Link>). Basemap: Esri, HERE, Garmin,
+    © <Link href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</Link>; the basemap image is the
+    intellectual property of Esri and is used under license.
+  </figcaption>
+</figure>
+
+At the castle we had even better company: photographers. Cloud cover: zero; we nailed it. I don't know whether it clouded over at the Bañón Viewpoint, but the spot we chose was perfect. The moment came, and with it the bursts of photos. Between keeping an eye on the shots, not knocking over the tripod and not bumping the focus, I didn't notice whether the temperature dropped, but we did clearly see the Moon's shadow moving across the sky. Eclipse glasses off, and there they were: Baily's beads, the diamond ring and, in totality, the corona. Even a damn solar prominence was visible to the naked eye. What a show: what a kid from southeastern Venezuela once set out to do. And, after a scare or two from completely black photos, caused by the different exposures of bracketing in burst mode, at last, the photo:
+
+<figure>
+  <ZoomImage src={theShot} alt="The camera's tilting screen, on the tripod in a dry field at sunset, shows a photo of a phone displaying the total eclipse on its screen: the black disk of the Moon surrounded by the bright ring of the corona." />
+  <figcaption>
+    Photo: Alexander Rondón, <Link href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</Link>.
+  </figcaption>
+</figure>
+
+I won't claim my eclipse photos are among the best. They came out a bit blurry, because of a shaky tripod and the breeze, and not quite centered; and, out of inexperience, I used a memory card that couldn't keep up with faster bursts, and I changed the shooting settings at the last minute. Even so, it was all worth it: the planning, the good company, the kilometers of road between villages and sunflowers, seeing totality, and the four bottles of wine the hotel gave us. Maybe the photos came out blurry because of all the good stories they carry.
+
+## From script to app
+
+Since this blog is supposed to be about software, here are some technical details.
+
+The Python script Claude wrote pulled the more than a thousand towns of Zaragoza, Teruel, Soria and Guadalajara from [OpenStreetMap](https://www.openstreetmap.org/), with [Overpass](https://overpass-api.de/) and [Nominatim](https://nominatim.org/). Then it asked Open-Meteo for the hourly forecast of all of them, in batches of 50 and with no API key needed, and generated the map with [Leaflet](https://leafletjs.com/). We kept meteoblue only to cross-check a few finalist spots: its website gives the forecast every 3 hours, and you have to look it up town by town.
+
+After the trip, the script became [eclipse-weather](/eclipse-weather/), a web app that runs entirely in the browser: the towns and provinces come from OpenStreetMap extracts preprocessed with [osmium-tool](https://osmcode.org/osmium-tool/), forecasts are stored in the browser so you can check them offline, and for each spot it computes the time of maximum eclipse and the line of sight to the Sun from NASA's Besselian elements. For now, it only covers Spain, for the eclipses of 2026, 2027 and 2028.
+
+<p><Link href="/eclipse-weather/" class="button">Go to the demo</Link></p>
+
+How to use it:
+
+1. Pick a range of days in the hour bar and click one or more provinces on the map. The app downloads the hourly forecast for their towns and stores it in the browser.
+2. In the **Places** tab, choose in **Show** which variable colors the map, and step through the hours with the slider or the arrow keys. **Eclipse hour** jumps to the time of the eclipse.
+3. To add your own observation spots, click a town and then **Pin here**, or right-click the map (long-press on a phone) and choose **Add pin**. Choose the eclipse in **Eclipse** and turn on **Line** for each spot to draw its line of sight to the Sun.
+
+The first time you open it, the app also loads a session with the data from this trip: Zaragoza, Teruel, Soria and Guadalajara, from August 10 to 12, 2026, with its pins.

@@ -186,11 +186,11 @@ No voy a decir que mis fotos del eclipse sean de las mejores. Salieron algo movi
 
 ## Del script a la app
 
-Como se supone que este blog va de software, y no de los objetivos cumplidos de su autor, aquí van algunos detalles técnicos.
+Como se supone que este blog va de software, aquí van algunos detalles técnicos.
 
 El script de Python que escribió Claude sacaba de [OpenStreetMap](https://www.openstreetmap.org/), con [Overpass](https://overpass-api.de/) y [Nominatim](https://nominatim.org/), los más de mil pueblos de Zaragoza, Teruel, Soria y Guadalajara. Después pedía a Open-Meteo la predicción hora a hora de todos ellos, en lotes de 50 y sin necesidad de clave de API, y generaba el mapa con [Leaflet](https://leafletjs.com/). A meteoblue lo dejamos solo para contrastar unos pocos puntos finalistas: su web da la predicción cada 3 horas y hay que consultarla pueblo a pueblo.
 
-Después del viaje, el script se convirtió en [eclipse-weather](/eclipse-weather/), una app web en TypeScript, con Vite y Leaflet, que funciona entera en el navegador: los pueblos y las provincias salen de extractos de OpenStreetMap preprocesados con [osmium-tool](https://osmcode.org/osmium-tool/), las predicciones se guardan en el navegador para consultarlas sin conexión, y para cada punto calcula la hora del máximo y la línea de visión hacia el Sol a partir de los elementos besselianos de la NASA. Por ahora solo cubre España, para los eclipses de 2026, 2027 y 2028.
+Después del viaje, el script se convirtió en [eclipse-weather](/eclipse-weather/), una app web que funciona entera en el navegador: los pueblos y las provincias salen de extractos de OpenStreetMap preprocesados con [osmium-tool](https://osmcode.org/osmium-tool/), las predicciones se guardan en el navegador para consultarlas sin conexión, y para cada punto calcula la hora del máximo y la línea de visión hacia el Sol a partir de los elementos besselianos de la NASA. Por ahora solo cubre España, para los eclipses de 2026, 2027 y 2028.
 
 <p><Link href="/eclipse-weather/" class="button">Ir a la demo</Link></p>
 

@@ -65,7 +65,7 @@ Before merging any feature that collects, stores, or transmits personal data (or
 ### Analytics
 
 - Analytics stays within the audience measurement exemption: only for this site's own statistics, not shared, not combined with other data, and no identifier shared between sites. Any other use requires prior consent.
-- Measure only: page, referrer, device type, browser, screen size, approximate location, and clicks on outbound links. Language, operating system, query strings, and URL fragments are **not** recorded: `src/components/Analytics.astro` leaves them out of what it sends, and stops the server from deriving the operating system. Adding any other data requires a review of this section first.
+- Measure only: page, referrer, device type, browser, operating system, screen size, approximate location, and clicks on outbound links. The server derives the operating system from the user agent, so the tracker cannot leave it out. Language, query strings, and URL fragments are **not** recorded: `src/components/Analytics.astro` leaves them out of what it sends. Adding any other data requires a review of this section first.
 - Do not enable Umami features that go beyond that: `identify`, session replays, heatmaps, or error tracking. Use the aggregated reports, not the individual sessions.
 - The visit identifier rotates every day (set on the server), so the same visitor gets a different one each day. It is a pseudonymous hash: do not describe it as anonymous or irreversible.
 - Use a cookieless, self-hosted tool that does not store raw IP addresses. Implemented with self-hosted Umami, loaded by `src/components/Analytics.astro` in production builds and only on the canonical host.

@@ -15,11 +15,9 @@ const host = 'alexkander.dev';
       if (localStorage.getItem('umami.disabled')) return;
     } catch {}
 
-    // Drop what is not needed to measure the audience. The empty `os` stops the server from deriving it from the user
-    // agent.
+    // Drop what is not needed to measure the audience.
     window.umamiBeforeSend = (type, { language, ...payload }) => ({
       ...payload,
-      os: '',
       referrer: (payload.referrer || '').split(/[?#]/)[0],
     });
 

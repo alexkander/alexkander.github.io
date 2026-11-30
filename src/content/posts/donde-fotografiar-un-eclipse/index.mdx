@@ -1,6 +1,6 @@
 ---
 title: '1 min 43 s: dónde fotografiar un eclipse'
-description: Cómo elegí dónde ver mi primer eclipse total, con predicciones de nubosidad y un script hecho con Claude la noche anterior.
+description: Cómo elegí dónde ver mi primer eclipse total, con predicciones de nubosidad y un script hecho con Claude la misma mañana del eclipse.
 date: 2026-11-29
 tags: [eclipse, photography, weather, ai]
 lang: es
@@ -136,7 +136,7 @@ Obviamente, 15 minutos de nubes el día anterior no significan que vaya a pasar 
   </figure>
 </figure>
 
-Por supuesto, no saqué un posgrado en una noche, pero sí me hice algunas preguntas: «Primero, cálmate» (cachetada a mí mismo). «Segundo, piensa: nubes. ¿Quién las predice? ¿Hay alguna forma de saber dónde habrá más probabilidad de nubes? La app del clima de los alemanes: [meteoblue](https://www.meteoblue.com/), ¿de dónde saca sus datos? ¿Tiene una API que pueda usar?».
+Por supuesto, no saqué un posgrado en una mañana, pero sí me hice algunas preguntas: «Primero, cálmate» (cachetada a mí mismo). «Segundo, piensa: nubes. ¿Quién las predice? ¿Hay alguna forma de saber dónde habrá más probabilidad de nubes? La app del clima de los alemanes: [meteoblue](https://www.meteoblue.com/), ¿de dónde saca sus datos? ¿Tiene una API que pueda usar?».
 
 Después de estas y algunas preguntas menos desesperadas, descubrí que sí: un servicio llamado [Open-Meteo](https://open-meteo.com/) ofrece predicciones meteorológicas mediante una API gratuita. Sus datos salen de varios modelos de simulación del tiempo, más fiables cuanto más cerca está el momento, e incluso separan la nubosidad en bajas (hasta 3 km), medias (de 3 a 8 km) y altas (más de 8 km).
 
@@ -147,7 +147,7 @@ Con el Sol casi en el horizonte, las nubes que podían taparlo no estaban encima
   <figcaption>La línea de visión hacia el Sol, a 5,5° de altura, atraviesa las nubes bajas en los primeros 30 km y las medias entre los 30 y los 78 km. Altura exagerada ×4.</figcaption>
 </figure>
 
-¿Y cómo saber si funcionaba? Cruzamos los datos con meteoblue y, sobre todo, con el ensayo fallido. En el Mirador de Bañón, las nubes bajas estaban a cero, pero la capa media que cruzaba la línea de visión superaba el 50 %: justo lo que había tapado el Sol. Para el día del eclipse, el mismo cálculo daba un 30 % en Bañón y un 10 % en el Castillo de la Raya. Esa mañana tomamos la decisión: el Castillo de la Raya, la primera parada del viaje. Con unos cuantos _prompts_ más, obtuvimos un mapa con las nubes medias justo encima de cada pueblo, hora a hora, con las líneas de visión hacia el Sol dibujadas encima.
+¿Y cómo saber si funcionaba? Cruzamos los datos con meteoblue y, sobre todo, con el ensayo fallido. En el Mirador de Bañón, las nubes bajas estaban a cero, pero la capa media que cruzaba la línea de visión superaba el 50 %: justo lo que había tapado el Sol. Para el día del eclipse, el mismo cálculo daba un 30 % en Bañón y un 10 % en el Castillo de la Raya. Antes del mediodía tomamos la decisión: el Castillo de la Raya, la primera parada del viaje. Con unos cuantos _prompts_ más, obtuvimos un mapa con las nubes medias justo encima de cada pueblo, hora a hora, con las líneas de visión hacia el Sol dibujadas encima.
 
 <figure class="maps">
   <figure>

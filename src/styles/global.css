@@ -85,6 +85,13 @@ figcaption {
 
 /* Several images side by side: stacked on phones, two columns on wider screens,
    and wider than the text column on large screens. */
+.abstract {
+  margin: 0 0 2rem;
+  padding-left: 1rem;
+  border-left: 3px solid var(--border);
+  font-size: 1.05rem;
+}
+
 .maps {
   display: grid;
   gap: 1rem;

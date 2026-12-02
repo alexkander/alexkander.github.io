@@ -38,7 +38,7 @@ These rules avoid the need for a consent banner and minimize the data processed.
 
 ## Records of processing
 
-The site processes personal data for hosting (GitHub Pages and the self-hosted target, through Cloudflare), analytics, and replies to email. The `/privacy` page describes each of them.
+The site processes personal data for hosting (GitHub Pages and the self-hosted target, through Cloudflare), analytics, and email (received through Cloudflare Email Routing, stored in Gmail, and answered through Resend). The `/privacy` page describes each of them.
 
 The record of processing activities (GDPR art. 30), the evidence about providers, and the registers are kept privately, outside this repository. When a feature changes what is processed, tell the operator to update them in the same change.
 

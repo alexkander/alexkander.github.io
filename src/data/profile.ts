@@ -9,6 +9,7 @@ export const profile = {
   links: {
     github: 'https://github.com/alexkander',
     linkedin: 'https://www.linkedin.com/in/arondn2/',
+    bluesky: 'https://bsky.app/profile/alexkander.dev',
   },
   employer: { name: 'intive', url: 'https://www.intive.com/' },
 };

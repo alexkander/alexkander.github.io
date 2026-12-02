@@ -40,6 +40,7 @@ const structuredData = jsonLd(person(Astro.site!, text.title));
         <li><Icon name="mail" /><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
         <li><Icon name="github" /><Link href={profile.links.github}>GitHub</Link></li>
         <li><Icon name="linkedin" /><Link href={profile.links.linkedin}>LinkedIn</Link></li>
+        <li><Icon name="bluesky" /><Link href={profile.links.bluesky}>Bluesky</Link></li>
       </ul>
     </div>
   </header>

@@ -18,7 +18,7 @@ export function person(site: URL, jobTitle?: string) {
     '@type': 'Person',
     name: profile.name,
     url: site.href,
-    sameAs: [profile.links.github, profile.links.linkedin],
+    sameAs: [profile.links.github, profile.links.linkedin, profile.links.bluesky],
     ...(jobTitle && { jobTitle }),
   };
 }

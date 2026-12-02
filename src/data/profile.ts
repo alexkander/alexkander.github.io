@@ -30,7 +30,7 @@ export const profileText = {
     /** Sections of the about page. The employer link goes between `text` and `textEnd`. */
     about: {
       title: 'A bit more about me',
-      text: "I decided to study computing when the first computer arrived at home, and before starting university I was already building systems for my school; they never used them, but, again, it was fun. I've been working as a developer for more than 15 years: first at other companies and then, for many years, at a couple that friends from university invited me to run with them. There we worked in small, self-managed teams. And for the last 4 years I've been working at",
+      text: "I decided to study computing when the first computer arrived at home, and before starting university I was already building systems for my school; they never used them, but, again, it was fun. I've been working as a developer since 2010: first at other companies and then, for many years, at a couple that friends from university invited me to run with them. There we worked in small, self-managed teams. And since 2022 I've been working at",
       textEnd: 'with a great team.',
     },
     offWork: {
@@ -49,7 +49,7 @@ export const profileText = {
     ],
     about: {
       title: 'Un poco más sobre mí',
-      text: 'Decidí estudiar informática cuando llegó la primera computadora a casa, y antes de entrar en la universidad ya hacía sistemas para mi colegio; nunca los usaron, pero, de nuevo, era divertido. Llevo más de 15 años trabajando como desarrollador: primero en empresas de terceros y después, durante muchos años, en un par de empresas que amigos de la universidad me invitaron a llevar con ellos. Allí trabajábamos en equipos pequeños y autogestionados. Y desde hace 4 años trabajo en',
+      text: 'Decidí estudiar informática cuando llegó la primera computadora a casa, y antes de entrar en la universidad ya hacía sistemas para mi colegio; nunca los usaron, pero, de nuevo, era divertido. Trabajo como desarrollador desde 2010: primero en empresas de terceros y después, durante muchos años, en un par de empresas que amigos de la universidad me invitaron a llevar con ellos. Allí trabajábamos en equipos pequeños y autogestionados. Y desde 2022 trabajo en',
       textEnd: 'con un gran equipo.',
     },
     offWork: {
